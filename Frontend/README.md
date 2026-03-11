@@ -1,16 +1,76 @@
-# React + Vite
+# Social Media Frontend Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React frontend for the social media posting application with modern UI and responsive design.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Create Posts**: Upload images and add captions through an intuitive form
+- **View Feed**: Browse all posts in a clean, responsive feed layout
+- **Image Upload**: Drag and drop or file selection for image uploads
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+- **Client-side Routing**: Smooth navigation between pages without page reloads
+- **Error Handling**: User-friendly error messages and validation feedback
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Navigate to the Frontend directory
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:3001](http://localhost:3001) in your browser
 
-## Expanding the ESLint configuration
+## Available Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `npm run dev` - Start development server on port 3001
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+- `npm run format` - Format code with Prettier
+
+## Project Structure
+
+```
+src/
+├── App.jsx              # Main application component with routing
+├── main.jsx             # Application entry point
+├── index.css           # Global styles
+├── pages/              # Page components
+│   ├── CreatePost.jsx  # Post creation form
+│   └── Feed.jsx        # Post feed display
+└── assets/             # Static assets
+    └── react.svg       # React logo
+```
+
+## API Integration
+
+The frontend communicates with the backend API at `http://localhost:3000`:
+
+- **POST /create-post** - Create new posts with image upload
+- **GET /posts** - Fetch all posts for the feed
+
+## Dependencies
+
+- **React 19**: Modern React framework
+- **React Router DOM**: Client-side routing
+- **Axios**: HTTP client for API requests
+- **Vite**: Fast build tool and development server
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## Development
+
+This project uses Vite for fast development and building. The development server includes:
+
+- Hot module replacement
+- Proxy configuration for API requests
+- Source maps for debugging
