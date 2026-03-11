@@ -1,9 +1,20 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
 import CreatePost from './pages/CreatePost.jsx'
 import Feed from './pages/Feed.jsx'
+import './index-mobile.css'
 
 const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen)
+  }
+
+  const closeMenu = () => {
+    setIsMenuOpen(false)
+  }
+
   return (
     <Router>
       <div className="app-container">
@@ -11,9 +22,21 @@ const App = () => {
           <div className="nav-brand">
             <h1>SocialPost</h1>
           </div>
-          <div className="nav-links">
-            <Link to="/feed" className="nav-link">Feed</Link>
-            <Link to="/create-post" className="nav-link btn-primary">Create Post</Link>
+          
+          {/* Mobile Hamburger Menu */}
+          <button 
+            className="mobile-menu-btn"
+            onClick={toggleMenu}
+            aria-label="Toggle navigation menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          
+          <div className={`nav-links ${isMenuOpen ? 'mobile-menu-open' : ''}`}>
+            <Link to="/feed" className="nav-link" onClick={closeMenu}>Feed</Link>
+            <Link to="/create-post" className="nav-link btn-primary" onClick={closeMenu}>Create Post</Link>
           </div>
         </nav>
         
