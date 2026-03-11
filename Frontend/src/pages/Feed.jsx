@@ -1,48 +1,91 @@
-import React, { useState,useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import axios from "axios"
 
-
 const Feed = () => {
+    const [posts, setPosts] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
 
-    const [ posts, setPosts ] = useState([
-        {
-            _id: "1",
-            image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
-            caption: "Beautiful scenery",
-        }
-    ])
+    useEffect(() => {
+        fetchPosts()
+    }, [])
 
-    useEffect(()=>{
-
-        axios.get("http://localhost:3000/posts")
-        .then((res)=>{
-
-            setPosts(res.data.posts)
-
-        })
+    const fetchPosts = async () => {
+        setLoading(true)
+        setError('')
         
-    },[])
-    
+        try {
+            const response = await axios.get("http://localhost:3000/posts")
+            setPosts(response.data.posts)
+        } catch (err) {
+            console.error('Error fetching posts:', err)
+            setError('Failed to load posts. Please try again later.')
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    const handleRetry = () => {
+        fetchPosts()
+    }
+
+    if (loading) {
+        return (
+            <section className='feed-section'>
+                <div className="loading-container">
+                    <div className="loading-spinner"></div>
+                    <p>Loading posts...</p>
+                </div>
+            </section>
+        )
+    }
 
     return (
+        <section className='feed-section'>
+            <h1>Recent Posts</h1>
+            
+            {error && (
+                <div className="error-message">
+                    {error}
+                    <button onClick={handleRetry} className="retry-button">
+                        Try Again
+                    </button>
+                </div>
+            )}
 
-        <section className='feed-section' >
-
-            {
-                posts.length > 0 ? (
-                    posts.map((post) => (
-                        <div key={post._id} className='post-card' >
-                            <img src={post.image} alt={post.caption} />
-                            <p>{post.caption}</p>
+            {posts.length > 0 ? (
+                <div className="posts-grid">
+                    {posts.map((post) => (
+                        <div key={post._id} className='post-card'>
+                            <div className="post-image-container">
+                                <img 
+                                    src={post.image} 
+                                    alt={post.caption} 
+                                    loading="lazy"
+                                    onError={(e) => {
+                                        e.target.src = 'https://via.placeholder.com/400x300?text=Image+Not+Available'
+                                    }}
+                                />
+                            </div>
+                            <div className="post-content">
+                                <p className="post-caption">{post.caption}</p>
+                                <div className="post-meta">
+                                    <span className="post-date">
+                                        {new Date(post.createdAt).toLocaleDateString()}
+                                    </span>
+                                </div>
+                            </div>
                         </div>
-                    ))
-                ) : (
-                    <h1>No posts available</h1>
-                )
-            }
-
+                    ))}
+                </div>
+            ) : (
+                <div className="empty-state">
+                    <div className="empty-icon">📸</div>
+                    <h2>No posts yet</h2>
+                    <p>Be the first to create a post! <a href="/create-post">Create your first post</a></p>
+                </div>
+            )}
         </section>
-
     )
 }
 
