@@ -1,9 +1,9 @@
 const { ImageKit } = require("@imagekit/nodejs")
 
 const imagekit = new ImageKit({
-    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
-    publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
-    urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT
+    privateKey: "private_ubWvuvmWQbPIsgBl9rrSTqLmMHY=",
+    publicKey: "public_TEnetEwKI24hrLpG4pXiO051ODQ=",
+    urlEndpoint: "https://ik.imagekit.io/wr0zbxinz"
 })
 
 async function uploadFile(buffer) {

@@ -6,14 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3001,
-    host: true,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '')
-      }
-    }
+    host: true
   },
   build: {
     outDir: 'dist',

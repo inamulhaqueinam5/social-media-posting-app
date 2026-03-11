@@ -1,8 +1,11 @@
+require("dotenv").config();
 const mongoose = require("mongoose");
 
 async function connectDB() {
     try {
-        await mongoose.connect(process.env.MONGO_URI, {
+        const mongoUri = process.env.MONGO_URI || "mongodb+srv://inam:inaminaminam@cluster0.n5eqbxr.mongodb.net/social-media-app";
+        
+        await mongoose.connect(mongoUri, {
             useNewUrlParser: true,
             useUnifiedTopology: true
         });

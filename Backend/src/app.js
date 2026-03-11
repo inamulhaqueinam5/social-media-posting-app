@@ -3,6 +3,13 @@ const multer = require('multer');
 const uploadFile = require("./services/storage.service")
 const postModel = require("./models/post.model")
 const cors = require("cors")
+const { ImageKit } = require("@imagekit/nodejs")
+
+const imagekit = new ImageKit({
+    privateKey: "private_ubWvuvmWQbPIsgBl9rrSTqLmMHY=",
+    publicKey: "public_TEnetEwKI24hrLpG4pXiO051ODQ=",
+    urlEndpoint: "https://ik.imagekit.io/wr0zbxinz"
+})
 
 const app = express();
 app.use(cors())
@@ -78,6 +85,51 @@ app.get("/posts", async (req, res) => {
             message: "Internal server error",
             error: error.message
         });
+    }
+});
+
+// Delete post endpoint
+app.delete("/posts/:id", async (req, res) => {
+    try {
+        const postId = req.params.id
+
+        // Find the post to get the image URL
+        const post = await postModel.findById(postId)
+        
+        if (!post) {
+            return res.status(404).json({
+                message: "Post not found"
+            })
+        }
+
+        // Delete image from ImageKit
+        if (post.image) {
+            try {
+                // Extract file ID from ImageKit URL
+                const fileUrl = post.image
+                const fileId = fileUrl.split('/').pop().split('?')[0]
+                
+                await imagekit.files.deleteFile(fileId)
+                console.log(`Image deleted from ImageKit: ${fileId}`)
+            } catch (imageError) {
+                console.error('Error deleting image from ImageKit:', imageError)
+                // Continue with post deletion even if image deletion fails
+            }
+        }
+
+        // Delete post from database
+        await postModel.findByIdAndDelete(postId)
+
+        return res.status(200).json({
+            message: "Post deleted successfully"
+        })
+
+    } catch (error) {
+        console.error('Error deleting post:', error)
+        return res.status(500).json({
+            message: "Internal server error",
+            error: error.message
+        })
     }
 });
 
