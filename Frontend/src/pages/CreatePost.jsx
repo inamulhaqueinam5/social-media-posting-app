@@ -32,7 +32,8 @@ const CreatePost = () => {
         setIsSubmitting(true)
 
         try {
-            const response = await axios.post("http://localhost:3000/create-post", formData, {
+            const backendUrl = process.env.REACT_APP_API_URL || "http://localhost:3000";
+            const response = await axios.post(`${backendUrl}/create-post`, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 }

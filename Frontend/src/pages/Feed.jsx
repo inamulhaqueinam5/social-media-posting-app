@@ -17,7 +17,8 @@ const Feed = () => {
         setError('')
         
         try {
-            const response = await axios.get("http://localhost:3000/posts")
+            const backendUrl = process.env.REACT_APP_API_URL || "http://localhost:3000";
+            const response = await axios.get(`${backendUrl}/posts`)
             setPosts(response.data.posts)
         } catch (err) {
             console.error('Error fetching posts:', err)
@@ -36,7 +37,8 @@ const Feed = () => {
         setShowDeleteConfirm(null)
         
         try {
-            await axios.delete(`http://localhost:3000/posts/${postId}`)
+            const backendUrl = process.env.REACT_APP_API_URL || "http://localhost:3000";
+            await axios.delete(`${backendUrl}/posts/${postId}`)
             setPosts(posts.filter(post => post._id !== postId))
         } catch (err) {
             console.error('Error deleting post:', err)
